@@ -31,7 +31,7 @@ threads threads_count, threads_count
 # Specifies the `port` that Puma will listen on to receive requests; default is 3000.
 # Bind explicitly to 0.0.0.0 so Thruster (and Docker port mapping) can reach Puma
 # regardless of Puma 8's IPv6-by-default behavior.
-bind "tcp://0.0.0.0:#{ENV.fetch('PORT', 3000)}"
+bind "tcp://#{ENV.fetch('BINDING', '0.0.0.0')}:#{ENV.fetch('PORT', 3000)}"
 
 # Allow puma to be restarted by `bin/rails restart` command.
 plugin :tmp_restart

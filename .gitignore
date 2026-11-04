@@ -41,6 +41,9 @@
 !/app/assets/builds/.keep
 /notes/*
 !/notes/.gitkeep
+/deploy/cloudflared-frankmd.yml
+/deploy/*.credentials.json
+/deploy/cloudflare-tunnel.token
 
 # JavaScript dependencies (for testing)
 node_modules/

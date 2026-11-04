@@ -1,0 +1,15 @@
+[Unit]
+Description=FrankMD Cloudflare Tunnel
+Wants=network-online.target
+After=network-online.target frankmd.service
+
+[Service]
+Type=simple
+Environment=TUNNEL_TOKEN_FILE=/home/agente/.config/frankmd/cloudflare-tunnel.token
+ExecStart=/home/agente/.local/bin/cloudflared tunnel --no-autoupdate run
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=default.target

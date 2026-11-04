@@ -1,0 +1,19 @@
+[Unit]
+Description=FrankMD notes server
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/projects/FrankMD
+Environment=RAILS_ENV=production
+Environment=PORT=3000
+Environment=BINDING=127.0.0.1
+Environment=NOTES_PATH=%h/data/frankmd/notes
+EnvironmentFile=%h/.config/frankmd/frankmd.env
+ExecStart=/home/agente/.local/bin/mise exec ruby@3.4.8 -- bundle exec bin/rails server
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=default.target
